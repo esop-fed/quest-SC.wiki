@@ -1,6 +1,7 @@
 前端路由的学习，主要参照React-Router的Api
 
 # React-Router
+![](https://github.com/esop-fed/quest-SC/blob/master/Imgs/React-Router.png)
 
 https://juejin.im/post/5d2d19ccf265da1b7f29b05f
 
