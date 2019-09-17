@@ -20,44 +20,50 @@ https://juejin.im/post/5d2d19ccf265da1b7f29b05f
 
 ## API
 
-### BrowserRouter（目前项目基本都是用这种，HashRouter，Router 不推荐使用）
+- BrowserRouter（目前项目基本都是用这种，HashRouter，Router 不推荐使用）
 
-### Route (页面的展示根据匹配的路由展示，compoent, render, children 三种引入UI的方式，有一个exact属性，这个属性是用来精准匹配路由，如/page,假如页面/page/2就不会匹配）
+- Route (页面的展示根据匹配的路由展示，compoent, render, children 三种引入UI的方式，有一个exact属性，这个属性是用来精准匹配路由，如/page,假如页面/page/2就不会匹配）
 
-### Redirect
+- Redirect
 
-### Switch (用这个包着用Route注册的页面路由，每次只会渲染一个路由匹配的组件，例如'/', '/user' , 如果当前url是‘/’, 之后渲染‘/’的路由)
+- Switch (用这个包着用Route注册的页面路由，每次只会渲染一个路由匹配的组件，例如'/', '/user' , 如果当前url是‘/’, 之后渲染‘/’的路由)
 
-`Switch.prototype.render = function render() {`
-    `var route = this.context.router.route;`
-    `var children = this.props.children;`
+`Switch.prototype.render = function render() {
+    var route = this.context.router.route;
+    var children = this.props.children;
+    var location = this.props.location || route.location;
+    var match = void 0,
+        child = void 0;
 
-    `var location = this.props.location || route.location;`
+    _react2.default.Children.forEach(children, function (element) {
 
-    `var match = void 0,`
-        `child = void 0;`
-    `_react2.default.Children.forEach(children, function (element) {`
-      `if (match == null && _react2.default.isValidElement(element)) {`
-        `var _element$props = element.props,`
-            `pathProp = _element$props.path,`
-            `exact = _element$props.exact,`
-            `strict = _element$props.strict,`
-            `sensitive = _element$props.sensitive,`
-            `from = _element$props.from;`
+      if (match == null && _react2.default.isValidElement(element)) {
 
-        `var path = pathProp || from;`
+        var _element$props = element.props,
 
-        `child = element;`
-        `match = (0, _matchPath2.default)(location.pathname, { path: path, exact: exact, strict: strict, sensitive: sensitive }, route.match);`
-      `}`
-    `});`
+            pathProp = _element$props.path,
 
-    `return match ? _react2.default.cloneElement(child, { location: location, computedMatch: match }) : null;`
-  `};`
+            exact = _element$props.exact,
 
-### NavLink (做tab切换 可以用这个）
+            strict = _element$props.strict,
 
-### Link (类似a 标签)
+            sensitive = _element$props.sensitive,
+
+            from = _element$props.from;
+
+        var path = pathProp || from;
+        child = element;
+        match = (0, _matchPath2.default)(location.pathname, { path: path, exact: exact, strict: strict, sensitive: sensitive }, route.match);
+
+      }
+    });
+    return match ? _react2.default.cloneElement(child, { location: location, computedMatch: match }) : null;
+  }; `
+
+
+- NavLink (做tab切换 可以用这个）
+
+- Link (类似a 标签)
 
 
 
