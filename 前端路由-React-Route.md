@@ -31,35 +31,32 @@ https://juejin.im/post/5d2d19ccf265da1b7f29b05f
 `Switch.prototype.render = function render() {
     var route = this.context.router.route;
     var children = this.props.children;
+
     var location = this.props.location || route.location;
+
     var match = void 0,
         child = void 0;
-
-    _react2.default.Children.forEach(children, function (element) {
-
-      if (match == null && _react2.default.isValidElement(element)) {
-
+    React.Children.forEach(children, function (element) {
+      if (match == null && React.isValidElement(element)) {
         var _element$props = element.props,
-
             pathProp = _element$props.path,
-
             exact = _element$props.exact,
-
             strict = _element$props.strict,
-
             sensitive = _element$props.sensitive,
-
             from = _element$props.from;
 
         var path = pathProp || from;
-        child = element;
-        match = (0, _matchPath2.default)(location.pathname, { path: path, exact: exact, strict: strict, sensitive: sensitive }, route.match);
 
+        child = element;
+        match = matchPath(location.pathname, { path: path, exact: exact, strict: strict, sensitive: sensitive }, route.match);
       }
     });
-    return match ? _react2.default.cloneElement(child, { location: location, computedMatch: match }) : null;
-  }; `
 
+    return match ? React.cloneElement(child, { location: location, computedMatch: match }) : null;
+  };
+
+  return Switch;
+}(React.Component);`
 
 - NavLink (做tab切换 可以用这个）
 
