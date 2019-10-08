@@ -1,4 +1,4 @@
 <details>
   <summary>js数据结构算法</summary>
-  <a href="algorithms/">链表</a>
+  <a href="链表/">链表</a>
 </details>
