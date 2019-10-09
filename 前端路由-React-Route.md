@@ -28,7 +28,8 @@ https://juejin.im/post/5d2d19ccf265da1b7f29b05f
 
 - Switch (用这个包着用Route注册的页面路由，每次只会渲染一个路由匹配的组件，例如'/', '/user' , 如果当前url是‘/’, 之后渲染‘/’的路由)
 
-`Switch.prototype.render = function render() {
+```js
+Switch.prototype.render = function render() {
     var route = this.context.router.route;
     var children = this.props.children;
 
@@ -56,7 +57,8 @@ https://juejin.im/post/5d2d19ccf265da1b7f29b05f
   };
 
   return Switch;
-}(React.Component);`
+}(React.Component);
+```
 
 - NavLink (做tab切换 可以用这个）
 
