@@ -84,6 +84,16 @@ function baseFlatten(array, depth, predicate, isStrict, result) {   // 2, [3], [
 
 
 // 源码
+// _.concat(array, [values])  创建一个新数组，将array与任何数组 或 值连接在一起
+/**
+var array = [1];
+var other = _.concat(array, 2, [3], [[4]]);
+ 
+console.log(other);
+// => [1, 2, 3, [4]]
+ 
+console.log(array);
+*/
 function concat() {  // [1], 2, [3], [4]
     // 获取参数个数
     var length = arguments.length;
@@ -96,6 +106,7 @@ function concat() {  // [1], 2, [3], [4]
         array = arguments[0],      // 第一个元素
         index = length;
 
+    // 从后往前添加
     while (index--) {
         args[index - 1] = arguments[index];
         /**
