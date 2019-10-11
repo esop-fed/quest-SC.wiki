@@ -4,6 +4,6 @@
 </details>
 
 <details>
-  <summary>Johninch</summary>
-  <a href="Vue 3.0 reactivity(数据响应式系统)/">Vue 3.0 reactivity(数据响应式系统)</a>
+  <summary>Vue 3.0</summary>
+  <a href="Vue 3.0 reactivity(数据响应式系统)/">reactivity(数据响应式系统)</a>
 </details>
